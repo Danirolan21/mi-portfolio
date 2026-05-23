@@ -46,8 +46,8 @@ export const projects: Project[] = [
     },
     stack:    ["Vue 3", "TypeScript", "Pinia", "ASP.NET Core", "SQL Server", "Azure"],
     github:   "https://github.com/Danirolan21/myvirtualacademy-fullstack",
-    demo:     "https://myvirtualacademy.vercel.app",
-    // embedUrl: "https://myvirtualacademy.vercel.app",
+    demo:     "https://myvirtualacademy.danirolan.com",
+    // embedUrl: "https://myvirtualacademy.danirolan.com",
     preview:  "/images/projects/myvirtualacademy.png",
     year:     "2026",
     role:     {
