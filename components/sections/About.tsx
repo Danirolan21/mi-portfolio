@@ -2,12 +2,14 @@
 
 import { useTheme } from "next-themes"
 import { motion, type Variants } from "framer-motion"
+import type { IconType } from "react-icons"
 import {
   SiReact, SiNextdotjs, SiTypescript, SiTailwindcss,
   SiAngular, SiVuedotjs, SiDotnet,
-  SiGit, SiPostgresql, SiMysql,
+  SiPostgresql, SiMysql,
+  SiGithub, SiGithubactions, SiDocker, SiVercel, SiPostman, SiSwagger,
 } from "react-icons/si"
-import { FaAws, FaMicrosoft, FaDatabase } from "react-icons/fa6"
+import { FaAws, FaMicrosoft, FaDatabase, FaFlask } from "react-icons/fa6"
 import { useTranslation } from "@/contexts/LanguageContext"
 
 const EASE = [0.25, 0, 0, 1] as const
@@ -42,23 +44,49 @@ const skillPill: Variants = {
   },
 }
 
-const stack = [
-  { icon: SiReact,        label: "React",       category: "Frontend",  color: "#61DAFB" },
-  { icon: SiNextdotjs,    label: "Next.js",     category: "Frontend",  color: "#E0E1DD" },
-  { icon: SiTypescript,   label: "TypeScript",  category: "Frontend",  color: "#3178C6" },
-  { icon: SiTailwindcss,  label: "Tailwind",    category: "Frontend",  color: "#06B6D4" },
-  { icon: SiAngular,      label: "Angular",     category: "Frontend",  color: "#DD0031" },
-  { icon: SiVuedotjs,     label: "Vue",         category: "Frontend",  color: "#4FC08D" },
-  { icon: SiDotnet,       label: "C# / .NET",   category: "Backend",   color: "#512BD4" },
-  { icon: SiPostgresql,   label: "PostgreSQL",  category: "Database",  color: "#4169E1" },
-  { icon: SiMysql,        label: "MySQL",       category: "Database",  color: "#4479A1" },
-  { icon: FaDatabase,     label: "SQL Server",  category: "Database",  color: "#CC2927" },
-  { icon: FaMicrosoft,    label: "Azure",       category: "Cloud",     color: "#0078D4" },
-  { icon: FaAws,          label: "AWS",         category: "Cloud",     color: "#FF9900" },
-  { icon: SiGit,          label: "Git",         category: "Tools",     color: "#F05032" },
-]
+const categories = ["Frontend", "Backend", "Database", "Cloud", "DevOps & Tools"] as const
 
-const categories = ["Frontend", "Backend", "Database", "Cloud", "Tools"] as const
+type StackItem = {
+  icon: IconType
+  label: string
+  category: (typeof categories)[number]
+  color: string
+  badge?: string
+}
+
+const stack: StackItem[] = [
+  // Frontend
+  { icon: SiVuedotjs,      label: "Vue 3",                 category: "Frontend",       color: "#4FC08D" },
+  { icon: SiNextdotjs,     label: "Next.js",               category: "Frontend",       color: "#E0E1DD" },
+  { icon: SiReact,         label: "React",                 category: "Frontend",       color: "#61DAFB" },
+  { icon: SiTypescript,    label: "TypeScript",            category: "Frontend",       color: "#3178C6" },
+  { icon: SiTailwindcss,   label: "Tailwind CSS",          category: "Frontend",       color: "#06B6D4" },
+  { icon: SiAngular,       label: "Angular",               category: "Frontend",       color: "#DD0031" },
+
+  // Backend
+  { icon: SiDotnet,        label: "C# / .NET 9",           category: "Backend",        color: "#512BD4" },
+  { icon: SiDotnet,        label: "ASP.NET Core",          category: "Backend",        color: "#512BD4" },
+  { icon: SiDotnet,        label: "Entity Framework Core", category: "Backend",        color: "#512BD4" },
+  { icon: FaFlask,         label: "xUnit",                 category: "Backend",        color: "#16A34A" },
+
+  // Database
+  { icon: FaMicrosoft,     label: "Azure SQL",             category: "Database",       color: "#003159" },
+  { icon: FaDatabase,      label: "SQL Server",            category: "Database",       color: "#CC2927" },
+  { icon: SiPostgresql,    label: "PostgreSQL",            category: "Database",       color: "#4169E1" },
+  { icon: SiMysql,         label: "MySQL",                 category: "Database",       color: "#4479A1" },
+
+  // Cloud
+  { icon: FaMicrosoft,     label: "Azure",                 category: "Cloud",          color: "#0078D4", badge: "AZ-204" },
+  { icon: FaAws,           label: "AWS",                   category: "Cloud",          color: "#FF9900", badge: "DVA-C02" },
+
+  // DevOps & Tools
+  { icon: SiGithub,        label: "Git / GitHub",          category: "DevOps & Tools", color: "#E0E1DD" },
+  { icon: SiGithubactions, label: "GitHub Actions",        category: "DevOps & Tools", color: "#2088FF" },
+  { icon: SiDocker,        label: "Docker",                category: "DevOps & Tools", color: "#2496ED" },
+  { icon: SiVercel,        label: "Vercel",                category: "DevOps & Tools", color: "#E0E1DD" },
+  { icon: SiPostman,       label: "Postman",               category: "DevOps & Tools", color: "#FF6C37" },
+  { icon: SiSwagger,       label: "Swagger",               category: "DevOps & Tools", color: "#85EA2D" },
+]
 
 export default function About() {
   const { resolvedTheme } = useTheme()
@@ -169,7 +197,7 @@ export default function About() {
                   {name}
                 </span>
                 <div className="flex flex-wrap gap-2">
-                  {items.map(({ icon: Icon, label, color: rawColor }) => {
+                  {items.map(({ icon: Icon, label, color: rawColor, badge }) => {
                     const color = adaptColor(rawColor)
                     return (
                       <motion.div
@@ -200,6 +228,17 @@ export default function About() {
                         >
                           {label}
                         </span>
+                        {badge && (
+                          <span
+                            className="text-[10px] font-semibold tracking-wider uppercase
+                                       px-1.5 py-0.5 rounded-md
+                                       border border-overlay/15 text-deep-muted
+                                       group-hover:border-overlay/30 group-hover:text-deep-text
+                                       transition-colors duration-300"
+                          >
+                            {badge}
+                          </span>
+                        )}
                       </motion.div>
                     )
                   })}

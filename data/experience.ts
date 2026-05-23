@@ -158,7 +158,7 @@ export const timeline: TimelineItem[] = [
   },
   {
     type: "work",
-    date: { es: "Sep – Dic 2025", en: "Sep – Dec 2025" },
+    date: { es: "Sep 2025 – Abr 2026", en: "Sep 2025 – Apr 2026" },
     title: {
       es: "Desarrollador Full Stack",
       en: "Full Stack Developer",
@@ -167,16 +167,16 @@ export const timeline: TimelineItem[] = [
     location: { es: "Madrid", en: "Madrid" },
     description: [
       {
-        es: "Desarrollo evolutivo de ERP corporativo en .NET 8 y Angular 19.",
-        en: "Iterative development of corporate ERP with .NET 8 and Angular 19.",
+        es: "ERP corporativo en .NET 8 y Angular 19.",
+        en: "Corporate ERP built with .NET 8 and Angular 19.",
       },
       {
-        es: "Implementación de módulos de selección y gestión documental.",
-        en: "Implementation of recruitment and document management modules.",
+        es: "Módulos de selección de personal y gestión documental.",
+        en: "Recruitment and document management modules.",
       },
       {
-        es: "APIs RESTful bajo arquitectura limpia y patrón CQRS.",
-        en: "RESTful APIs using clean architecture and CQRS pattern.",
+        es: "APIs RESTful bajo Clean Architecture + CQRS.",
+        en: "RESTful APIs using Clean Architecture + CQRS.",
       },
     ],
     tags: [".NET 8", "Angular 19", "CQRS", "PrimeNG"],

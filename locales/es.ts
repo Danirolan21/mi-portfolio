@@ -63,7 +63,7 @@ const es: Translations = {
   hero: {
     badge: "Disponible para proyectos",
     name: "Daniel\nRodriguez",
-    role: "Frontend Developer",
+    role: "Full Stack Developer",
     description:
       "Apasionado por crear interfaces con atención al detalle y buena experiencia de usuario.",
     viewCv: "Ver CV",
@@ -74,7 +74,7 @@ const es: Translations = {
     label: "Sobre mí",
     title: "Más que líneas\nde código",
     p1: "Siempre fui de los que desmontaban las cosas para ver cómo funcionaban por dentro. Esa curiosidad me llevó de forma natural a la programación, y desde entonces no he parado. Me formé a través de ciclos formativos, un máster fullstack multicloud y actualmente un máster en desarrollo con IA — no porque me lo exijan, sino porque me gusta.",
-    p2: "Lo que más me motiva es el ciclo completo: resolver un problema con buena arquitectura, darle una interfaz que impacte visualmente y ver cómo aporta valor real. Me especializo en React/Next.js en frontend y C#/.NET en backend, con experiencia en cloud con Azure y AWS.",
+    p2: "Lo que más me motiva es el ciclo completo: resolver un problema con buena arquitectura, darle una interfaz que impacte visualmente y ver cómo aporta valor real. Trabajo cómodo en el ecosistema .NET en backend y con frontend moderno (Vue, Next.js, Angular), respaldado por certificaciones oficiales en Azure y AWS.",
     p3: "Cuando no estoy programando, probablemente estoy jugando o investigando alguna tecnología nueva.",
     stackLabel: "Stack & herramientas",
   },
