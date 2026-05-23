@@ -202,18 +202,17 @@ export default function About() {
                     return (
                       <motion.div
                         key={label}
-                        whileHover={{
-                          scale: 1.06,
-                          y: -3,
-                          boxShadow: `0 8px 24px ${color}30`,
-                        }}
+                        whileHover={{ scale: 1.06, y: -3 }}
                         whileTap={{ scale: 0.97 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                        transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
+                        style={{ "--glow": `${color}30` } as React.CSSProperties}
                         className="group flex items-center gap-2.5
-                                   px-4 py-2.5 rounded-xl
+                                   px-4 py-2.5 rounded-xl will-change-transform
                                    bg-overlay/[0.04] border border-overlay/[0.06]
                                    hover:bg-overlay/[0.08] hover:border-overlay/[0.15]
-                                   transition-all duration-300 cursor-default"
+                                   hover:shadow-[0_8px_24px_var(--glow)]
+                                   transition-[background-color,border-color,box-shadow]
+                                   duration-200 cursor-default"
                       >
                         <Icon
                           size={18}
