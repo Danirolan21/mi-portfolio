@@ -11,7 +11,7 @@
 
 Portfolio personal diseñado y desarrollado desde cero con Next.js App Router. Incluye sistema de i18n propio, tema oscuro/claro, animaciones con Framer Motion y despliegue continuo en Vercel.
 
-**Demo en producción:** [mi-portfolio-beta-lake.vercel.app](https://mi-portfolio-beta-lake.vercel.app)
+**Demo en producción:** [danirolan.com](https://danirolan.com)
 
 ---
 
@@ -159,9 +159,12 @@ Para desplegar una instancia propia:
 - [ ] Páginas de detalle de proyectos (`/projects/[slug]`)
 - [ ] Ampliar el catálogo de proyectos en `data/projects.ts`
 - [ ] OG image personalizada para previsualización en redes sociales
-- [ ] Configurar EmailJS con credenciales reales en producción
-- [ ] Corregir warning de `Image` sin `sizes` en el Hero
-- [ ] Embed iframe de proyectos cuando el servidor lo permita
+
+---
+
+## Limitaciones conocidas
+
+- **Embed iframe de proyectos** — MonsterASP.NET no permite servir MyVirtualAcademy en iframe por restricciones de `X-Frame-Options`. Los proyectos se enlazan con link externo en lugar de previsualizarse embebidos.
 
 ---
 
