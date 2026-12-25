@@ -9,16 +9,19 @@ export default defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,
-    // Para usar un navegador ya instalado: PLAYWRIGHT_CHANNEL=msedge pnpm test
-    channel: process.env.PLAYWRIGHT_CHANNEL,
     trace: 'retain-on-failure',
   },
   projects: [
     {
       name: 'escritorio',
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1440, height: 900 },
+        // Para usar un Chromium ya instalado: PLAYWRIGHT_CHANNEL=msedge pnpm test
+        channel: process.env.PLAYWRIGHT_CHANNEL,
+      },
     },
-    { name: 'móvil', use: devices['Pixel 7'], testIgnore: '**/*.unit.spec.ts' },
+    { name: 'iphone', use: devices['iPhone 15'], testIgnore: '**/*.unit.spec.ts' },
   ],
   webServer: {
     command: `npx next start --port ${PORT}`,

@@ -66,7 +66,7 @@ pnpm lint && pnpm typecheck
 pnpm build && pnpm test
 ```
 
-La primera vez, `pnpm exec playwright install chromium`. Para usar un navegador ya instalado: `PLAYWRIGHT_CHANNEL=msedge`.
+Los tests corren en Chromium de escritorio y en WebKit con tamaño de iPhone. La primera vez, `pnpm exec playwright install chromium webkit`.
 
 ## Licencia
 
