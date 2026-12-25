@@ -38,7 +38,7 @@ export const en: Dictionary = {
     code: 'View the code',
     myVirtualAcademy: {
       name: 'MyVirtualAcademy',
-      lead: 'An online course platform with four user roles. My master’s final project, deployed and open to try.',
+      lead: 'An online course platform with four user roles and an open demo. It began as my master’s final project, and I rebuilt it in 2026.',
       body: 'Admins, teaching staff and students each get a different application: courses and subjects, content, exams, graded assignments, a calendar and notifications. Sessions use an in-memory JWT with the refresh token in an httpOnly cookie, and every change goes through integration tests in GitHub Actions.',
       note: 'The login page lists test users. If nobody has been around for a while, the database can take up to a minute to wake up.',
       imageAlt: 'MyVirtualAcademy admin dashboard with metrics, recent activity and courses',
@@ -163,7 +163,7 @@ export const en: Dictionary = {
         short: 'MyVirtualAcademy',
         title: 'MyVirtualAcademy',
         place: 'Master’s final project',
-        date: '2026',
+        date: '2025, rebuilt in 2026',
         text: 'An online course platform with four user roles, deployed and open to try.',
       },
     },
