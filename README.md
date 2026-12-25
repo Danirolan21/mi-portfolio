@@ -29,7 +29,6 @@ Portfolio personal diseñado y desarrollado desde cero con Next.js App Router. I
 - **Visor de proyectos** — interfaz estilo navegador macOS (BrowserMockup)
 - **SpotlightBackground** — gradiente radial sobre canvas con inercia que sigue el cursor
 - **Dock navbar** — barra de navegación tipo macOS con glassmorphism y tooltips animados
-- **Formulario de contacto** — enviado con EmailJS, sin backend propio
 - **Responsive y mobile-first** — adaptado para todos los tamaños de pantalla
 
 ---
@@ -44,7 +43,6 @@ Portfolio personal diseñado y desarrollado desde cero con Next.js App Router. I
 | [Tailwind CSS](https://tailwindcss.com) | 4 | Estilos utilitarios |
 | [Framer Motion](https://www.framer.com/motion) | 12 | Animaciones y transiciones |
 | [next-themes](https://github.com/pacocoursey/next-themes) | 0.4 | Gestión del tema oscuro/claro |
-| [EmailJS](https://www.emailjs.com) | 4 | Envío de formulario sin backend |
 | [Lucide React](https://lucide.dev) | — | Iconos de la interfaz |
 | [react-icons](https://react-icons.github.io/react-icons) | 5 | Iconos de tecnologías |
 
@@ -111,33 +109,13 @@ cd mi-portfolio
 pnpm install
 ```
 
-Crea el archivo de variables de entorno a partir del ejemplo:
-
-```bash
-cp .env.example .env.local
-```
-
-Rellena `.env.local` con tus credenciales (ver sección siguiente) y arranca el servidor de desarrollo:
+Arranca el servidor de desarrollo:
 
 ```bash
 pnpm dev
 ```
 
 Abre [http://localhost:3000](http://localhost:3000) en el navegador.
-
----
-
-## Variables de entorno
-
-El formulario de contacto utiliza [EmailJS](https://www.emailjs.com). Copia `.env.example` a `.env.local` y rellena los valores con tu cuenta de EmailJS:
-
-```env
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=
-```
-
-> Sin estas variables el formulario no enviará correos, pero el resto del portfolio funciona con normalidad.
 
 ---
 
@@ -149,8 +127,7 @@ Para desplegar una instancia propia:
 
 1. Haz fork de este repositorio
 2. Conéctalo a Vercel desde [vercel.com/new](https://vercel.com/new)
-3. Añade las tres variables de entorno en el panel de Vercel
-4. Vercel detecta Next.js automáticamente y construye el proyecto sin configuración adicional
+3. Vercel detecta Next.js automáticamente y construye el proyecto sin configuración adicional
 
 ---
 

@@ -41,14 +41,10 @@ export interface Translations {
     label: string
     title: string
     description: string
-    fieldName: string
-    fieldEmail: string
-    fieldMessage: string
-    placeholder: string
-    sending: string
-    send: string
-    success: string
-    error: string
+    movedTitle: string
+    movedDescription: string
+    movedLink: string
+    movedHref: string
   }
   dock: {
     home: string
@@ -93,14 +89,11 @@ const es: Translations = {
     title: "Hablemos",
     description:
       "¿Tienes un proyecto en mente o una oportunidad que compartir? Escríbeme, respondo en menos de 24h.",
-    fieldName: "Nombre",
-    fieldEmail: "Email",
-    fieldMessage: "Mensaje",
-    placeholder: "Tu {field}...",
-    sending: "Enviando...",
-    send: "Enviar mensaje",
-    success: "Mensaje enviado. ¡Gracias!",
-    error: "Algo salió mal. Inténtalo de nuevo.",
+    movedTitle: "Esta es la versión anterior",
+    movedDescription:
+      "La conservo como era, pero ya no recibe mensajes. Escríbeme por correo o desde el formulario de mi web actual.",
+    movedLink: "Ir a danirolan.com",
+    movedHref: "https://www.danirolan.com/#contacto",
   },
   dock: {
     home: "Home",

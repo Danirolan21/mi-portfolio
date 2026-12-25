@@ -34,14 +34,11 @@ const en: Translations = {
     title: "Let's talk",
     description:
       "Have a project in mind or an opportunity to share? Drop me a message, I reply within 24h.",
-    fieldName: "Name",
-    fieldEmail: "Email",
-    fieldMessage: "Message",
-    placeholder: "Your {field}...",
-    sending: "Sending...",
-    send: "Send message",
-    success: "Message sent. Thank you!",
-    error: "Something went wrong. Please try again.",
+    movedTitle: "This is the previous version",
+    movedDescription:
+      "I keep it as it was, but it no longer takes messages. Email me, or use the form on my current site.",
+    movedLink: "Go to danirolan.com",
+    movedHref: "https://www.danirolan.com/en#contact",
   },
   dock: {
     home: "Home",
