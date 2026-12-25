@@ -55,6 +55,20 @@ for (const { lang, path, cv, send, failed } of pages) {
   })
 }
 
+test('si la petición no llega, la página sigue ahí y conserva lo escrito', async ({ page }) => {
+  await page.goto('/')
+  await page.route('**/*', (route) =>
+    route.request().method() === 'POST' ? route.abort() : route.continue(),
+  )
+  const form = page.locator('form')
+  await form.locator('[name=name]').fill('Ada')
+  await form.locator('[name=email]').fill('ada@example.com')
+  await form.locator('[name=message]').fill('Hola, Daniel')
+  await form.getByRole('button').click()
+  await expect(page.getByRole('status')).toContainText('No se ha podido enviar')
+  await expect(form.locator('[name=message]')).toHaveValue('Hola, Daniel')
+})
+
 test('se lee entera sin JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL })
   const page = await context.newPage()

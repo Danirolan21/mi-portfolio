@@ -1,9 +1,15 @@
 'use client'
 
-import { type ComponentProps, useActionState } from 'react'
+import {
+  type ComponentProps,
+  type SubmitEvent,
+  useActionState,
+  useState,
+  useTransition,
+} from 'react'
 import { type ContactState, sendMessage } from '@/app/actions'
 import type { ContactFormText } from '@/content/dictionary'
-import { type ContactField, contactLimits } from '@/lib/contact'
+import { type ContactField, contactLimits, readMessage } from '@/lib/contact'
 import type { Locale } from '@/lib/i18n'
 import { EMAIL } from '@/lib/site'
 
@@ -13,9 +19,29 @@ const control =
   'w-full rounded-block border border-inverse-muted bg-transparent px-3.5 py-3 text-[1.0625rem] aria-invalid:border-2 aria-invalid:border-current'
 
 export function ContactForm({ locale, text }: { locale: Locale; text: ContactFormText }) {
-  const [state, formAction, pending] = useActionState(sendMessage, initialState)
-  const values = 'values' in state ? state.values : undefined
+  // Sin JavaScript, el navegador envía el formulario y la respuesta llega con la página.
+  const [pageState, formAction] = useActionState(sendMessage, initialState)
+  const values = 'values' in pageState ? pageState.values : undefined
+  const [reply, setReply] = useState<ContactState>()
+  const [pending, startTransition] = useTransition()
+  const state = reply ?? pageState
   const invalid = state.status === 'invalid' ? state.fields : []
+
+  // Con JavaScript se envía a mano: si la petición no llega, React cambiaría toda la
+  // página por un error y se perdería lo escrito.
+  const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+    startTransition(async () => {
+      const next = await sendMessage(state, data).catch((): ContactState => ({
+        status: 'failed',
+        values: readMessage(data),
+      }))
+      if (next.status === 'sent') form.reset()
+      setReply(next)
+    })
+  }
 
   const field = (name: ContactField) => {
     const hasError = invalid.includes(name)
@@ -40,7 +66,7 @@ export function ContactForm({ locale, text }: { locale: Locale; text: ContactFor
   const message = field('message')
 
   return (
-    <form action={formAction} className="flex flex-col gap-4.5">
+    <form action={formAction} onSubmit={onSubmit} className="flex flex-col gap-4.5">
       <input type="hidden" name="locale" value={locale} />
       <Label text={text.name} error={name.error}>
         <input {...name.props} type="text" autoComplete="name" className={control} />
