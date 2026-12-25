@@ -1,173 +1,73 @@
-# Daniel Rodríguez Lancha — Portfolio
+# danirolan.com
 
-**Desarrollador Full Stack · Next.js · TypeScript · Tailwind CSS**
+[![CI](https://github.com/Danirolan21/mi-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Danirolan21/mi-portfolio/actions/workflows/ci.yml)
 
-![Next.js](https://img.shields.io/badge/Next.js-16.2-black?logo=next.js&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-black?logo=framer&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-Deployed-black?logo=vercel&logoColor=white)
+Mi portfolio: una carrera contada como una sesión de audio, porque además de desarrollador soy DJ y VJ. En español en [danirolan.com](https://www.danirolan.com) y en inglés en [danirolan.com/en](https://www.danirolan.com/en).
 
-Portfolio personal diseñado y desarrollado desde cero con Next.js App Router. Incluye sistema de i18n propio, tema oscuro/claro, animaciones con Framer Motion y despliegue continuo en Vercel.
+![Portada de la web, con el nombre en letras de anchura variable y la trayectoria en pistas de colores](public/og-es.png)
 
-**Demo en producción:** [danirolan.com](https://danirolan.com)
+**Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Playwright**
 
----
+## Cómo está hecha
 
-<!-- Añade aquí una captura de pantalla del portfolio -->
-<!-- ![Preview del portfolio](./public/images/preview.png) -->
+**El texto llega en el HTML.** Las dos páginas son estáticas y casi todo son componentes de servidor. Solo llevan JavaScript propio cuatro piezas: la onda del nombre, las pistas, el botón de tema y el formulario. Sin JavaScript la web se lee entera, y el formulario también envía.
 
----
+**La onda del nombre** mueve el eje de anchura de la tipografía Archivo.
 
-## Características
+- Al empezar se mide cuánto avanza cada letra en tres puntos del eje. Con eso se calcula, en cada fotograma, un reparto que mantiene fijo el ancho de la línea.
+- Las letras se desplazan con `transform` dentro de cajas que no cambian, así que no hay saltos de diseño.
+- Se para fuera de pantalla, con la pestaña oculta, tras cinco segundos sin actividad y si el sistema pide menos movimiento.
 
-- **Bilingüe ES / EN** — sistema de i18n propio con React Context, sin dependencias externas
-- **Tema oscuro / claro** — ThemeToggle personalizado integrado con `next-themes`
-- **Animaciones con Framer Motion** — entradas con stagger, `whileInView`, transiciones spring
-- **Experience timeline** — carrusel horizontal animado con scroll
-- **Visor de proyectos** — interfaz estilo navegador macOS (BrowserMockup)
-- **SpotlightBackground** — gradiente radial sobre canvas con inercia que sigue el cursor
-- **Dock navbar** — barra de navegación tipo macOS con glassmorphism y tooltips animados
-- **Formulario de contacto** — enviado con EmailJS, sin backend propio
-- **Responsive y mobile-first** — adaptado para todos los tamaños de pantalla
+**Las pistas** son botones de opción nativos: una parada de tabulador y flechas para moverse. Son la vista ancha de una lista que en pantallas pequeñas se lee completa.
 
----
+**Los textos** están en [`content/`](content), separados de los componentes. El tipo `Dictionary` obliga a los dos idiomas a tener lo mismo: si falta una traducción, no compila.
 
-## Stack tecnológico
+**El tema** vive en un atributo de `<html>` y los colores usan `light-dark()`. Un script mínimo lo fija antes de pintar, para que no haya destello.
 
-| Tecnología | Versión | Uso |
-|---|---|---|
-| [Next.js](https://nextjs.org) | 16.2 | Framework principal (App Router) |
-| [React](https://react.dev) | 19 | Interfaz de usuario |
-| [TypeScript](https://typescriptlang.org) | 5 | Tipado estático |
-| [Tailwind CSS](https://tailwindcss.com) | 4 | Estilos utilitarios |
-| [Framer Motion](https://www.framer.com/motion) | 12 | Animaciones y transiciones |
-| [next-themes](https://github.com/pacocoursey/next-themes) | 0.4 | Gestión del tema oscuro/claro |
-| [EmailJS](https://www.emailjs.com) | 4 | Envío de formulario sin backend |
-| [Lucide React](https://lucide.dev) | — | Iconos de la interfaz |
-| [react-icons](https://react-icons.github.io/react-icons) | 5 | Iconos de tecnologías |
+**El contacto** es una acción de servidor que llama a la API de [Resend](https://resend.com). No hay claves en el navegador. Un tope diario protege el cupo de correos si un bot se salta la trampa; la cuenta la lleva la propia API, con claves de idempotencia, así que no hace falta base de datos.
 
----
+### Antes y después
 
-## Estructura del proyecto
+Móvil simulado (red de 1,6 Mb/s con 150 ms de latencia y CPU cuatro veces más lenta), las dos versiones servidas en local:
+
+|                            | Versión anterior | Esta versión |
+| -------------------------- | ---------------: | -----------: |
+| El nombre se ve a los      |            4,3 s |        0,9 s |
+| Pintado principal (LCP)    |      4,5 a 4,9 s |  1,1 a 1,5 s |
+| JavaScript transferido     |           243 KB |       147 KB |
+| Dependencias de producción |               10 |            3 |
+
+## Estructura
 
 ```
 app/
-├── layout.tsx              # Layout raíz con providers y fuentes
-├── page.tsx                # Single-page: une todas las secciones
-└── globals.css             # Variables CSS y estilos base
-
-components/
-├── sections/               # Secciones principales de la página
-│   ├── Hero.tsx
-│   ├── About.tsx
-│   ├── Experience.tsx
-│   ├── Projects.tsx
-│   └── Contact.tsx
-├── ui/                     # Componentes reutilizables
-│   ├── Dock.tsx
-│   ├── SpotlightBackground.tsx
-│   ├── ProjectCard.tsx
-│   ├── Navbar.tsx
-│   ├── ThemeToggle.tsx
-│   ├── LanguageSwitcher.tsx
-│   ├── Footer.tsx
-│   ├── GlowBadge.tsx
-│   └── Button.tsx
-└── providers/
-    └── Providers.tsx       # ThemeProvider de next-themes
-
-contexts/
-└── LanguageContext.tsx     # Sistema de i18n con React Context
-
-data/
-├── projects.ts             # Datos y tipos de los proyectos
-└── experience.ts           # Datos de la experiencia laboral
-
-locales/
-├── es.ts                   # Traducciones en español
-└── en.ts                   # Traducciones en inglés
-
-lib/
-└── utils.ts                # Función cn() (clsx + tailwind-merge)
-
-public/
-├── cv.pdf                  # CV de Daniel
-└── images/
-    ├── avatar.png
-    └── projects/
+  [lang]/        Layout raíz y página. "/" sirve /es por dentro (next.config.ts)
+  actions.ts     Envío del formulario
+components/      Secciones y piezas de interfaz
+content/         Textos por idioma y datos comunes: trayectoria, stack, proyectos
+lib/             Lógica sin interfaz: escala de tiempo, onda, idiomas, correo
+tests/           Playwright: lógica, recorridos y accesibilidad con axe
+scripts/og.mjs   Genera la imagen que sale al compartir la web
 ```
 
----
+## En local
 
-## Instalación local
-
-Clona el repositorio e instala las dependencias:
+Hace falta Node 26 y pnpm 10.
 
 ```bash
-git clone https://github.com/Danirolan21/mi-portfolio.git
-cd mi-portfolio
 pnpm install
-```
-
-Crea el archivo de variables de entorno a partir del ejemplo:
-
-```bash
-cp .env.example .env.local
-```
-
-Rellena `.env.local` con tus credenciales (ver sección siguiente) y arranca el servidor de desarrollo:
-
-```bash
 pnpm dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000) en el navegador.
+El formulario necesita una clave de Resend. Está explicado en [`.env.example`](.env.example); sin ella, el resto funciona igual y el formulario ofrece el correo directo.
 
----
-
-## Variables de entorno
-
-El formulario de contacto utiliza [EmailJS](https://www.emailjs.com). Copia `.env.example` a `.env.local` y rellena los valores con tu cuenta de EmailJS:
-
-```env
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=
+```bash
+pnpm lint && pnpm typecheck
+pnpm build && pnpm test
 ```
 
-> Sin estas variables el formulario no enviará correos, pero el resto del portfolio funciona con normalidad.
-
----
-
-## Despliegue
-
-El proyecto está desplegado en [Vercel](https://vercel.com) con integración continua desde la rama `master`.
-
-Para desplegar una instancia propia:
-
-1. Haz fork de este repositorio
-2. Conéctalo a Vercel desde [vercel.com/new](https://vercel.com/new)
-3. Añade las tres variables de entorno en el panel de Vercel
-4. Vercel detecta Next.js automáticamente y construye el proyecto sin configuración adicional
-
----
-
-## Roadmap
-
-- [ ] Páginas de detalle de proyectos (`/projects/[slug]`)
-- [ ] Ampliar el catálogo de proyectos en `data/projects.ts`
-- [ ] OG image personalizada para previsualización en redes sociales
-
----
-
-## Limitaciones conocidas
-
-- **Embed iframe de proyectos** — MonsterASP.NET no permite servir MyVirtualAcademy en iframe por restricciones de `X-Frame-Options`. Los proyectos se enlazan con link externo en lugar de previsualizarse embebidos.
-
----
+Los tests corren en Chromium de escritorio y en WebKit con tamaño de iPhone. La primera vez, `pnpm exec playwright install chromium webkit`.
 
 ## Licencia
 
-© 2026 Daniel Rodríguez Lancha. Todos los derechos reservados.
+© 2026 Daniel Rodríguez Lancha. Todos los derechos reservados. La tipografía [Archivo](https://github.com/Omnibus-Type/Archivo) se distribuye con licencia SIL OFL 1.1.

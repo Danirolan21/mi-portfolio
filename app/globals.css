@@ -1,37 +1,140 @@
 @import 'tailwindcss';
 
-:root {
-  --deep-base: #F0F4F8;
-  --deep-surface: #FFFFFF;
-  --deep-accent: #2C4A6E;
-  --deep-muted: #6B7F95;
-  --deep-text: #1A2332;
-  --overlay: #1A2332;
-}
+@theme {
+  /* Dos cortes: a dos columnas, y a pistas y tabla completas. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 51.3125rem; /* 821px */
+  --breakpoint-wide: 73.75rem; /* 1180px */
 
-.dark {
-  --deep-base: #0D1B2A;
-  --deep-surface: #1B263B;
-  --deep-accent: #415A77;
-  --deep-muted: #778DA9;
-  --deep-text: #E0E1DD;
-  --overlay: #FFFFFF;
+  --text-name: clamp(min(17vw, 4.125rem), 13.2vw, 11.875rem);
+  --text-shout: clamp(3.5rem, 9vw, 8rem);
+  --text-section: clamp(2.375rem, 5vw, 4.25rem);
+  --text-title: clamp(1.75rem, 3vw, 2.5rem);
+
+  --radius-block: 3px;
+  --spacing-gutter: clamp(1.25rem, 4.4vw, 4rem);
+  --spacing-section: clamp(4rem, 7.5vw, 7rem);
+  --spacing-article: clamp(3rem, 6vw, 5.5rem);
 }
 
 @theme inline {
-  --color-deep-base: var(--deep-base);
-  --color-deep-surface: var(--deep-surface);
-  --color-deep-accent: var(--deep-accent);
-  --color-deep-muted: var(--deep-muted);
-  --color-deep-text: var(--deep-text);
-  --color-overlay: var(--overlay);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-sora);
+  --font-sans: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-inverse: var(--inverse);
+  --color-inverse-ink: var(--inverse-ink);
+  --color-inverse-muted: var(--inverse-muted);
+
+  /* El color dice de qué va cada cosa. No cambia con el tema. */
+  --color-work: #ff7436;
+  --color-study: #8f95ff;
+  --color-cert: #3cc896;
+  --color-project: #f6c628;
+  --color-on-block: #16171b;
 }
 
-body {
-  background: var(--deep-base);
-  color: var(--deep-text);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#e4e5ea, #17181c);
+  --panel: light-dark(#f4f5f7, #22242a);
+  --ink: light-dark(#16171b, #f0f1f3);
+  --muted: light-dark(#50545f, #abafba);
+  --line: light-dark(#c2c5ce, #3b3e47);
+  --inverse: light-dark(#16171b, #f0f1f3);
+  --inverse-ink: light-dark(#f2f3f5, #16171b);
+  --inverse-muted: light-dark(#b3b7c2, #50545f);
+}
+
+/* Lo pone el script del layout. Sin JavaScript manda el sistema. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant no-script {
+  @media (scripting: none) {
+    @slot;
+  }
+}
+
+@layer base {
+  html {
+    /* Alto de la cabecera fija: dos filas en móvil, una a partir de md. */
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+
+    @variant md {
+      scroll-padding-top: 3.5rem;
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: calc(82rem + 2 * var(--spacing-gutter));
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility heading {
+  font-size: var(--text-section);
+  line-height: 1;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Avance de lectura, sin JavaScript. Donde no hay scroll-timeline no se pinta. */
+@utility reading-progress {
+  display: none;
+
+  @supports (animation-timeline: scroll()) {
+    display: block;
+    transform-origin: left;
+    animation: reading-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0.06);
+  }
 }
