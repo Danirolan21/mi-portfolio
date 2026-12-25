@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { invalidFields } from '../lib/contact'
+import { DAILY_LIMIT, takeSlot } from '../lib/daily-slots'
 import { from, OPEN_END, position, toDecimalYear, until } from '../lib/timeline'
 import { type Advance, advanceAt, fitLine, idleWidths, MAX_WIDTH, MIN_WIDTH } from '../lib/wave'
 
@@ -53,4 +54,31 @@ test('validación del formulario', () => {
   expect(invalidFields({ ...valid, email: 'ada@example' })).toEqual(['email'])
   expect(invalidFields({ ...valid, message: 'a'.repeat(5001) })).toEqual(['message'])
   expect(invalidFields({ name: '', email: '', message: '' })).toEqual(['name', 'email', 'message'])
+})
+
+test.describe('tope diario de mensajes', () => {
+  const now = new Date('2026-12-25T23:59:00Z')
+
+  test('reparte cada hueco una vez y luego se niega', () => {
+    const tried = new Set<string>()
+    const slots = Array.from({ length: DAILY_LIMIT }, () => takeSlot(tried, now))
+    expect(new Set(slots).size).toBe(DAILY_LIMIT)
+    expect(slots).not.toContain(undefined)
+    expect(takeSlot(tried, now)).toBeUndefined()
+  })
+
+  test('otro servidor reparte los mismos huecos, no otros nuevos', () => {
+    const fill = () => {
+      const tried = new Set<string>()
+      while (takeSlot(tried, now));
+      return [...tried].sort()
+    }
+    expect(fill()).toEqual(fill())
+  })
+
+  test('al día siguiente se renuevan', () => {
+    const tried = new Set<string>()
+    while (takeSlot(tried, now));
+    expect(takeSlot(tried, new Date('2026-12-26T00:00:00Z'))).toBeDefined()
+  })
 })

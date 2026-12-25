@@ -24,7 +24,7 @@ Mi portfolio: una carrera contada como una sesión de audio, porque además de d
 
 **El tema** vive en un atributo de `<html>` y los colores usan `light-dark()`. Un script mínimo lo fija antes de pintar, para que no haya destello.
 
-**El contacto** es una acción de servidor que llama a la API de [Resend](https://resend.com). No hay claves en el navegador.
+**El contacto** es una acción de servidor que llama a la API de [Resend](https://resend.com). No hay claves en el navegador. Un tope diario protege el cupo de correos si un bot se salta la trampa; la cuenta la lleva la propia API, con claves de idempotencia, así que no hace falta base de datos.
 
 ### Antes y después
 
