@@ -144,7 +144,7 @@ function Clips({
         <label
           key={start}
           htmlFor={inputId}
-          className="group contents cursor-pointer whitespace-nowrap peer-checked:[--gap:var(--panel)] peer-checked:[--ring:var(--ink)] peer-focus-visible:[--focus:var(--ink)]"
+          className="contents cursor-pointer whitespace-nowrap peer-checked:[--gap:var(--panel)] peer-checked:[--ring:var(--ink)] peer-focus-visible:[--focus:var(--ink)]"
         >
           <span
             className={`absolute inset-y-1.25 flex cursor-pointer items-center overflow-hidden rounded-block px-[clamp(0.3rem,1.6vw-0.85rem,0.625rem)] text-[clamp(0.75rem,1vw,0.875rem)] font-semibold text-on-block shadow-[0_0_0_3px_var(--gap,transparent),0_0_0_6px_var(--ring,transparent)] outline-3 outline-offset-8 outline-[var(--focus,transparent)] ${kindColor[kind]}`}
