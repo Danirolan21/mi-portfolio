@@ -69,8 +69,13 @@
 
 @layer base {
   html {
-    scroll-padding-top: 7rem;
+    /* Alto de la cabecera fija: dos filas en móvil, una a partir de md. */
+    scroll-padding-top: 6.5rem;
     -webkit-text-size-adjust: 100%;
+
+    @variant md {
+      scroll-padding-top: 3.5rem;
+    }
   }
 
   body {
